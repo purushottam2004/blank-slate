@@ -52,19 +52,19 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Generate the Android project
-        working-directory: react-native
+        working-directory: react-native/apps/mobile
         run: pnpm exec expo prebuild --platform android --no-install
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
 
       - name: Assemble debug APK
-        working-directory: react-native/android
+        working-directory: react-native/apps/mobile/android
         run: ./gradlew assembleDebug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v7
         with:
           name: react-native-debug-apk
-          path: react-native/android/app/build/outputs/apk/debug/*.apk
+          path: react-native/apps/mobile/android/app/build/outputs/apk/debug/*.apk
           if-no-files-found: error

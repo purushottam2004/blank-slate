@@ -19,7 +19,7 @@ export function getSupabaseClient(): SupabaseClient {
 
   if (!url || !key) {
     throw new Error(
-      'Missing Supabase env vars. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY in react-native/.env.',
+      'Missing Supabase env vars. Set EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY in react-native/.env (shared) or this app\'s .env.',
     )
   }
 

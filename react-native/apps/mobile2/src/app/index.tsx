@@ -1,6 +1,6 @@
+import { useAuth } from '@repo/auth'
 import { Pressable, Text, View } from 'react-native'
 import { SafeAreaView } from 'react-native-safe-area-context'
-import { useAuth } from '../auth/AuthProvider'
 import { HelloButton } from '../components/HelloButton'
 import { screen } from '../components/screenStyles'
 
@@ -10,7 +10,7 @@ export default function HomeScreen() {
   return (
     <SafeAreaView style={screen.page}>
       <View>
-        <Text style={screen.title}>React Native</Text>
+        <Text style={screen.title}>Mobile2</Text>
         <Text style={screen.body}>Signed in as {session?.user.email}</Text>
       </View>
       <Pressable

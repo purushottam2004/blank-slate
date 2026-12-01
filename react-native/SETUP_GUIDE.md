@@ -1,6 +1,6 @@
 # React Native setup
 
-Repo-wide order: [../SETUP_GUIDE.md](../SETUP_GUIDE.md). This app calls the same Supabase project and FastAPI server as the web app and the Kotlin app. Start those first.
+Repo-wide order: [../SETUP_GUIDE.md](../SETUP_GUIDE.md). These apps call the same Supabase project and FastAPI server as the web apps and the Kotlin app. Start those first.
 
 Lint, type-check, and the host-rewrite unit test need only Node.js and pnpm. A simulator is for running the UI.
 
@@ -35,17 +35,20 @@ export PATH=$PATH:$JAVA_HOME/bin:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-t
 
 If your JDK or SDK lives somewhere else, change those two paths. `adb` should run in a new terminal.
 
-Expo web (`pnpm web`) does not need Xcode or Android Studio.
+Expo web (`pnpm --filter mobile web`) does not need Xcode or Android Studio.
 
 ## App configuration
 
+From the [`react-native/`](./) directory:
+
 ```bash
-cd react-native
 pnpm install
 cp .env.example .env
 ```
 
 Set `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` from `supabase/.env`. Keep the service-role key out of this file.
+
+Each app's `app.config.js` loads shared env from this folder first, then `apps/<app>/.env` (app values win on conflict). Optional overrides: [`apps/mobile/.env.example`](./apps/mobile/.env.example), [`apps/mobile2/.env.example`](./apps/mobile2/.env.example).
 
 | Where the app runs | Host in `.env` |
 | --- | --- |
@@ -60,19 +63,22 @@ Local Supabase and FastAPI are `http://`. The app config allows cleartext traffi
 From `react-native/`:
 
 ```bash
-pnpm start
-pnpm ios
-pnpm android
-pnpm web
+pnpm start                         # mobile on Metro 8081
+pnpm --filter mobile run start     # mobile only
+pnpm --filter mobile2 run start    # mobile2 on Metro 8082
+pnpm --filter mobile run ios
+pnpm --filter mobile run android
+pnpm --filter mobile run web
+pnpm --filter mobile2 run web
 ```
 
-`pnpm start` opens Metro. From that terminal, press `i` for the iOS simulator, `a` for the Android emulator, or `w` for the browser. Expo web listens on port **8081**. Vite stays on `5173`. FastAPI stays on `8080`.
+`pnpm start` opens Metro for **mobile**. From that terminal, press `i` for the iOS simulator, `a` for the Android emulator, or `w` for the browser. **mobile** listens on port **8081**; **mobile2** on **8082**. Vite stays on `5173` / `5174`. FastAPI stays on `8080`.
 
 ## Verify: login → Hello
 
 With Supabase and the backend already running:
 
-1. Start this app and open one target (`i`, `a`, or `w`).
+1. Start an app and open one target (`i`, `a`, or `w`).
 2. Sign in with a seeded user:
 
    | Email | Password |

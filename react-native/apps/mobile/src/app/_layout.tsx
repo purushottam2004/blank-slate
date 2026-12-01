@@ -1,7 +1,7 @@
+import { AuthProvider, useAuth } from '@repo/auth'
 import { Stack, useRouter, useSegments } from 'expo-router'
 import { useEffect } from 'react'
 import { ActivityIndicator, Text, View } from 'react-native'
-import { AuthProvider, useAuth } from '../auth/AuthProvider'
 import { screen } from '../components/screenStyles'
 
 function Navigation() {
