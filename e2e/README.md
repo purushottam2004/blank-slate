@@ -13,7 +13,8 @@ Stack setup: [../supabase/SETUP_GUIDE.md](../supabase/SETUP_GUIDE.md) · [../bac
 | --- | --- | --- | --- |
 | `web` | `frontend/apps/web` | `5173` | `tests/smoke.spec.ts`, `tests/login.spec.ts`, `tests/hello.spec.ts` |
 | `web2` | `frontend/apps/web2` | `5174` | same shared specs |
-| `nextjs` | `nextjs/` | `3000` | same shared specs (Hello hits Next Route Handlers; no FastAPI) |
+| `nextjs` | `nextjs/apps/web` | `3000` | same shared specs (Hello hits Next Route Handlers; no FastAPI) |
+| `nextjs-web2` | `nextjs/apps/web2` | `3001` | same shared specs (Hello hits Next Route Handlers; no FastAPI) |
 
 ## Prerequisites
 
@@ -30,7 +31,7 @@ Start these yourself before running tests:
    From `backend/`, e.g. `python main.py`, uvicorn, or `docker compose up`.  
    Needed for `web` / `web2` `hello.spec.ts`. Not required for `--project=nextjs`. See [backend/SETUP_GUIDE.md](../backend/SETUP_GUIDE.md).
 
-Playwright will **build + preview** `web` (`5173`) and `web2` (`5174`), and **build + start** `nextjs` (`3000`), automatically. If those servers are already up, they are reused (outside CI). `frontend/.env` must be filled so the Vite preview build gets `VITE_SUPABASE_*` and `VITE_BACKEND_URL`. For Next.js, set `NEXT_PUBLIC_SUPABASE_*` (or rely on Playwright copying from `VITE_*` / `SUPABASE_*` into the `nextjs` webServer env).
+Playwright will **build + preview** Vite `web` (`5173`) and `web2` (`5174`), and **build + start** Next `apps/web` (`3000`) and `apps/web2` (`3001`), automatically. If those servers are already up, they are reused (outside CI). `frontend/.env` must be filled so the Vite preview build gets `VITE_SUPABASE_*` and `VITE_BACKEND_URL`. For Next.js, set `NEXT_PUBLIC_SUPABASE_*` (or rely on Playwright copying from `VITE_*` / `SUPABASE_*` into the Next webServer env).
 
 Embedded IDE browsers often cannot open local apps (`localhost` / `127.0.0.1`). Use these Playwright commands (or `curl`) to verify UI — do not treat a blank IDE-browser tab as the app being down.
 
@@ -53,13 +54,15 @@ From `e2e/`:
 npm test                          # all projects
 npm run test:web                  # web only
 npm run test:web2                 # web2 only
-npm run test:nextjs               # Next.js full-stack path only
+npm run test:nextjs               # Next.js apps/web only
+npm run test:nextjs-web2          # Next.js apps/web2 only
 npm run test:headed               # all, headed, 1 worker
 npm run test:headed:video         # headed + record videos → videos/
 npm run test:headed:video:images  # video + distinct JPEG frames (ffmpeg)
 npm run test:web:headed
 npm run test:web:headed:video
 npm run test:nextjs:headed
+npm run test:nextjs-web2:headed
 npm run test:browser              # one headed Chromium window only (no app servers; WM / Hyprland check)
 npm run test:ui                   # Playwright UI
 npm run codegen                   # record selectors
@@ -71,6 +74,7 @@ Run a single file:
 npx playwright test --project=web tests/login.spec.ts
 npx playwright test --project=web2 tests/hello.spec.ts
 npx playwright test --project=nextjs tests/hello.spec.ts
+npx playwright test --project=nextjs-web2 tests/hello.spec.ts
 ```
 
 `npm run test:browser` uses `playwright.browser-check.config.ts` — it does **not** start the apps. Use it to confirm the browser opens and your window manager rules (float / workspace) apply.

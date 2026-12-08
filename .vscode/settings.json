@@ -2,6 +2,8 @@
   "eslint.workingDirectories": [
     { "pattern": "frontend/apps/*" },
     { "pattern": "frontend/packages/*" },
+    { "pattern": "nextjs/apps/*" },
+    { "pattern": "nextjs/packages/*" },
     "react-native"
   ],
   "python-envs.defaultEnvManager": "ms-python.python:system"

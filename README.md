@@ -4,11 +4,11 @@ This repo is a template with:
 
 - **Backend** — FastAPI (Python) — classic path
 - **Frontend** — React + TypeScript (Vite, pnpm workspace) — classic path
-- **Next.js** — App Router UI + Route Handlers (full-stack alternative; no separate FastAPI needed for web)
+- **Next.js** — pnpm multi-app workspace (`apps/web`, `apps/web2`) with shared packages; App Router UI + Route Handlers (full-stack alternative; no separate FastAPI needed for web)
 - **Android** — Kotlin + Jetpack Compose (Gradle)
 - **React Native** — Expo (iOS, Android, and web from one codebase)
 - **Database** — Supabase (managed Postgres + Auth + Edge Functions)
-- **E2E** — Playwright (`web` + `web2` + `nextjs`)
+- **E2E** — Playwright (Vite `web`/`web2` + Next `nextjs`/`nextjs-web2`)
 
 ## Motivation
 
@@ -23,7 +23,7 @@ After Supabase is up, pick **one** web stack for local product work:
 | Path | Run | HTTP API |
 | --- | --- | --- |
 | **Classic** | `backend/` + `frontend/` | FastAPI (`:8080`) |
-| **Next.js** | `nextjs/` only | Next Route Handlers (`/api/v1/*` on `:3000`) |
+| **Next.js** | `nextjs/` only (`apps/web` + `apps/web2`) | Next Route Handlers (`/api/v1/*` on `:3000` / `:3001`) |
 
 Mobile apps (`android/`, `react-native/`) continue to talk to the classic FastAPI API when they need a shared backend.
 

@@ -57,7 +57,7 @@ One job. Steps, in order: `pnpm lint`, `pnpm type-check`, then `pnpm build`. The
 
 ### `nextjs-ci.yaml` — Next.js CI
 
-One job for the full-stack Next.js path. Steps, in order: `pnpm lint`, `pnpm type-check`, `pnpm test`, then `pnpm build`. The build copies `nextjs/.env.example` to `.env.local` and injects placeholder public env:
+One job for the full-stack Next.js workspace (`apps/web`, `apps/web2`, `packages/*`). Steps, in order: `pnpm lint`, `pnpm type-check`, `pnpm test`, then `pnpm build`. The build copies `nextjs/.env.example` into each app’s `.env.local` and injects placeholder public env:
 
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
@@ -80,7 +80,7 @@ One job. Steps, in order: Ruff, `pytest python_tests/unit`, then integration. In
 
 ### `e2e.yaml` — Playwright E2E
 
-Starts local Supabase, seeds users, starts the backend, then runs Playwright from `e2e/`. Playwright builds + previews `web` (`5173`) and `web2` (`5174`), and builds + starts `nextjs` (`3000`). Uses:
+Starts local Supabase, seeds users, starts the backend, then runs Playwright from `e2e/`. Playwright builds + previews Vite `web`/`web2` (`5173`/`5174`), and builds + starts Next `apps/web`/`apps/web2` (`3000`/`3001`). Uses:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`

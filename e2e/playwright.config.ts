@@ -33,6 +33,8 @@ function videoRunOutputDir() {
 const WEB_URL = process.env.BASE_URL || "http://127.0.0.1:5173";
 const WEB2_URL = process.env.WEB2_BASE_URL || "http://127.0.0.1:5174";
 const NEXTJS_URL = process.env.NEXTJS_BASE_URL || "http://127.0.0.1:3000";
+const NEXTJS_WEB2_URL =
+  process.env.NEXTJS_WEB2_BASE_URL || "http://127.0.0.1:3001";
 
 const nextPublicSupabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
@@ -45,6 +47,12 @@ const nextPublicSupabaseKey =
   process.env.SUPABASE_PUBLISHABLE_KEY ||
   "";
 
+const nextEnv = {
+  ...process.env,
+  NEXT_PUBLIC_SUPABASE_URL: nextPublicSupabaseUrl,
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: nextPublicSupabaseKey,
+};
+
 /**
  * Playwright configuration for template E2E tests.
  *
@@ -53,7 +61,7 @@ const nextPublicSupabaseKey =
  *   2. Backend:   python main.py / uvicorn on :8080 (classic web/web2 Hello only)
  *   3. Seed users loaded (python seed.py)
  *
- * Frontends (Vite web/web2 + Next.js) are started via webServer (or reused).
+ * Frontends (Vite web/web2 + Next.js web/web2) are started via webServer (or reused).
  *
  * Video: set `E2E_VIDEO=1`. Each run writes to `e2e/videos/<timestamp>/`
  * (gitignored). Previous timestamp folders are not deleted.
@@ -108,6 +116,14 @@ export default defineConfig({
         baseURL: NEXTJS_URL,
       },
     },
+    {
+      name: "nextjs-web2",
+      testMatch: /(?:^|\/)(smoke|login|hello)\.spec\.ts$/,
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: NEXTJS_WEB2_URL,
+      },
+    },
   ],
 
   webServer: [
@@ -126,15 +142,20 @@ export default defineConfig({
       timeout: 120 * 1000,
     },
     {
-      command: "cd ../nextjs && pnpm build && pnpm start",
+      command:
+        "cd ../nextjs/apps/web && pnpm build && pnpm start",
       url: NEXTJS_URL,
       reuseExistingServer: !process.env.CI,
       timeout: 180 * 1000,
-      env: {
-        ...process.env,
-        NEXT_PUBLIC_SUPABASE_URL: nextPublicSupabaseUrl,
-        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: nextPublicSupabaseKey,
-      },
+      env: nextEnv,
+    },
+    {
+      command:
+        "cd ../nextjs/apps/web2 && pnpm build && pnpm start",
+      url: NEXTJS_WEB2_URL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 180 * 1000,
+      env: nextEnv,
     },
   ],
 });

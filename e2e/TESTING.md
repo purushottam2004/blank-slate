@@ -1,6 +1,6 @@
 # E2E testing
 
-Playwright drives `web` (port 5173), `web2` (port 5174), and `nextjs` (port 3000). You start Supabase (and the FastAPI backend for classic Hello); Playwright builds or reuses the apps.
+Playwright drives Vite `web`/`web2` (5173/5174) and Next `web`/`web2` (3000/3001). You start Supabase (and the FastAPI backend for classic Hello); Playwright builds or reuses the apps.
 
 ## Commands
 
@@ -11,6 +11,7 @@ npm test
 npm run test:web
 npm run test:web2
 npm run test:nextjs
+npm run test:nextjs-web2
 ```
 
 ## What exists today

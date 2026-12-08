@@ -200,7 +200,7 @@ Details: [supabase/CONTRIBUTING.md](./supabase/CONTRIBUTING.md).
 
 ```bash
 cd e2e
-npm test                 # or npm run test:web / test:web2 / test:nextjs
+npm test                 # or npm run test:web / test:web2 / test:nextjs / test:nextjs-web2
 ```
 
 Details: [e2e/README.md](./e2e/README.md).

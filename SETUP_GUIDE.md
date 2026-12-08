@@ -61,12 +61,12 @@ If Hello fails with a CORS or network error, confirm the backend is on [http://1
 
 ### Next.js (Route Handlers)
 
-Once Supabase and `nextjs/` are running (`pnpm dev` → [http://127.0.0.1:3000](http://127.0.0.1:3000)):
+Once Supabase and `nextjs/` are running (`pnpm dev` → [http://127.0.0.1:3000](http://127.0.0.1:3000) and [http://127.0.0.1:3001](http://127.0.0.1:3001)):
 
-1. Sign in with the same seeded users.
-2. Click **Hello** — the JSON comes from **this app’s** `GET /api/v1/hello`, not FastAPI.
+1. Sign in with the same seeded users on either app.
+2. Click **Hello** — the JSON comes from **that app’s** `GET /api/v1/hello`, not FastAPI.
 
-To run the same paths in a browser automatically: [e2e/README.md](./e2e/README.md) (`cd e2e && npm test`, or `npm run test:nextjs` for the Next path only).
+To run the same paths in a browser automatically: [e2e/README.md](./e2e/README.md) (`cd e2e && npm test`, or `npm run test:nextjs` / `test:nextjs-web2`).
 
 ## GitHub Actions
 
