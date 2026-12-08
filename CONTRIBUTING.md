@@ -8,6 +8,7 @@ Thanks for contributing. This file is the **repo-wide** workflow. Language- and 
 | --- | --- |
 | Backend (Python / FastAPI) | [backend/CONTRIBUTING.md](./backend/CONTRIBUTING.md) |
 | Frontend (TypeScript / React) | [frontend/CONTRIBUTING.md](./frontend/CONTRIBUTING.md) |
+| Next.js (App Router + Route Handlers) | [nextjs/CONTRIBUTING.md](./nextjs/CONTRIBUTING.md) |
 | Database (Supabase) | [supabase/CONTRIBUTING.md](./supabase/CONTRIBUTING.md) |
 | Android (Kotlin / Compose) | [android/CONTRIBUTING.md](./android/CONTRIBUTING.md) |
 | React Native (Expo) | [react-native/CONTRIBUTING.md](./react-native/CONTRIBUTING.md) |
@@ -86,6 +87,7 @@ If the change is trivial and you discovered nothing, still include the heading a
 | --- | --- |
 | `backend/` | `uv run ruff check .`, `uv run ruff format --check .`, `uv run mypy .`, `uv run pytest tests/unit` (+ `tests/integration` when DB-related) — from `backend/` |
 | `frontend/` | `pnpm lint` and `pnpm type-check` |
+| `nextjs/` | `pnpm lint`, `pnpm type-check`, and `pnpm test` from `nextjs/` |
 | `supabase/` | Apply / validate migrations as needed; `uv run ruff check .`, `uv run ruff format --check .`, `uv run pytest python_tests/unit` from `supabase/`; smoke `uv run python seed.py` when seeds change; keep IDs in sync with backend/e2e |
 | `e2e/` or behaviour covered by Playwright | Relevant `npm run test:…` project(s) |
 | `android/` | `./gradlew test lint` from `android/` (JDK 17 and Android SDK platform 37.2) |
@@ -167,6 +169,17 @@ pnpm type-check
 
 Details: [frontend/CONTRIBUTING.md](./frontend/CONTRIBUTING.md).
 
+**Next.js**
+
+```bash
+cd nextjs
+pnpm lint
+pnpm type-check
+pnpm test
+```
+
+Details: [nextjs/CONTRIBUTING.md](./nextjs/CONTRIBUTING.md).
+
 **Database**
 
 - Prefer new migrations over editing applied history.
@@ -187,7 +200,7 @@ Details: [supabase/CONTRIBUTING.md](./supabase/CONTRIBUTING.md).
 
 ```bash
 cd e2e
-npm test                 # or npm run test:web / test:web2
+npm test                 # or npm run test:web / test:web2 / test:nextjs
 ```
 
 Details: [e2e/README.md](./e2e/README.md).
@@ -228,6 +241,7 @@ Manual:
 cd backend && uv run ruff check . && uv run ruff format .
 cd supabase && uv run ruff check . && uv run ruff format .
 cd frontend && pnpm format
+cd nextjs && pnpm lint
 ```
 
 CodeRabbit auto-review is on for every base branch ([`.coderabbit.yaml`](./.coderabbit.yaml)).

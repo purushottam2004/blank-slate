@@ -32,16 +32,28 @@ function videoRunOutputDir() {
 
 const WEB_URL = process.env.BASE_URL || "http://127.0.0.1:5173";
 const WEB2_URL = process.env.WEB2_BASE_URL || "http://127.0.0.1:5174";
+const NEXTJS_URL = process.env.NEXTJS_BASE_URL || "http://127.0.0.1:3000";
+
+const nextPublicSupabaseUrl =
+  process.env.NEXT_PUBLIC_SUPABASE_URL ||
+  process.env.VITE_SUPABASE_URL ||
+  process.env.SUPABASE_URL ||
+  "";
+const nextPublicSupabaseKey =
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
+  process.env.SUPABASE_PUBLISHABLE_KEY ||
+  "";
 
 /**
  * Playwright configuration for template E2E tests.
  *
  * Prerequisites (must be running before tests):
  *   1. Supabase:  cd supabase && supabase start
- *   2. Backend:   python main.py / uvicorn on :8080
+ *   2. Backend:   python main.py / uvicorn on :8080 (classic web/web2 Hello only)
  *   3. Seed users loaded (python seed.py)
  *
- * Frontends are started automatically via webServer (or reused if already up).
+ * Frontends (Vite web/web2 + Next.js) are started via webServer (or reused).
  *
  * Video: set `E2E_VIDEO=1`. Each run writes to `e2e/videos/<timestamp>/`
  * (gitignored). Previous timestamp folders are not deleted.
@@ -88,6 +100,14 @@ export default defineConfig({
         baseURL: WEB2_URL,
       },
     },
+    {
+      name: "nextjs",
+      testMatch: /(?:^|\/)(smoke|login|hello)\.spec\.ts$/,
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: NEXTJS_URL,
+      },
+    },
   ],
 
   webServer: [
@@ -104,6 +124,17 @@ export default defineConfig({
       url: WEB2_URL,
       reuseExistingServer: !process.env.CI,
       timeout: 120 * 1000,
+    },
+    {
+      command: "cd ../nextjs && pnpm build && pnpm start",
+      url: NEXTJS_URL,
+      reuseExistingServer: !process.env.CI,
+      timeout: 180 * 1000,
+      env: {
+        ...process.env,
+        NEXT_PUBLIC_SUPABASE_URL: nextPublicSupabaseUrl,
+        NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: nextPublicSupabaseKey,
+      },
     },
   ],
 });

@@ -8,8 +8,9 @@ Package inventories:
 | --- | --- |
 | [backend/TESTING.md](./backend/TESTING.md) | Pytest unit (and integration when the API hits Supabase) |
 | [frontend/TESTING.md](./frontend/TESTING.md) | Lint and type-check; browser behaviour lives in e2e |
+| [nextjs/TESTING.md](./nextjs/TESTING.md) | Lint, type-check, unit helpers; browser behaviour in e2e `nextjs` |
 | [supabase/TESTING.md](./supabase/TESTING.md) | Seed/unseed unit tests and optional local integration smoke |
-| [e2e/TESTING.md](./e2e/TESTING.md) | Playwright (`web` + `web2`) |
+| [e2e/TESTING.md](./e2e/TESTING.md) | Playwright (`web` + `web2` + `nextjs`) |
 | [android/TESTING.md](./android/TESTING.md) | JVM unit tests and lint |
 | [react-native/TESTING.md](./react-native/TESTING.md) | Node unit tests, ESLint, and `tsc` |
 
@@ -45,6 +46,17 @@ pnpm lint
 pnpm type-check
 ```
 
+### Next.js checks
+
+Lint, type-check, and small `node:test` helpers. Visible behaviour is covered by [e2e/](./e2e/TESTING.md) (`npm run test:nextjs`).
+
+```bash
+cd nextjs
+pnpm lint
+pnpm type-check
+pnpm test
+```
+
 ### Supabase Python tests
 
 Unit tests mock discovery and wipe helpers. Integration tests need local Supabase and skip if it is down.
@@ -57,11 +69,12 @@ uv run pytest python_tests/integration
 
 ### E2E tests
 
-Playwright. You start **Supabase** and the **backend** yourself. Playwright builds and launches the frontends (or reuses ones already on the ports).
+Playwright. You start **Supabase** yourself. Start the **backend** for classic `web` / `web2` Hello. Playwright builds and launches Vite apps and Next.js (or reuses ones already on the ports).
 
 ```bash
 cd e2e
 npm test
+# or: npm run test:nextjs
 ```
 
 Spec list: [e2e/TESTS.md](./e2e/TESTS.md).
@@ -90,6 +103,6 @@ pnpm test
 
 - **Write a backend unit test for every backend component you add.** Routes, helpers, and settings belong in `backend/tests/unit/`. Stub configuration and external clients. A unit test must pass with no database and no frontend.
 - **Write an integration test when the code must hit Supabase or a real HTTP route.** Put it in `backend/tests/integration/`. Keep seed IDs aligned with `supabase/python_seeds/` and `e2e/tests/helpers/auth.ts`.
-- **Write an e2e test for every user-experienceable action** that a person can see or click in `web` / `web2`. Add a Playwright spec under `e2e/tests/`.
+- **Write an e2e test for every user-experienceable action** that a person can see or click in `web` / `web2` / `nextjs`. Add a Playwright spec under `e2e/tests/`.
 - **Write a supabase unit test** when you add a seed script, unseed step, or discovery rule. Integration seed smoke is required when the seed actually talks to Storage or Auth.
 - Do not read live `SUPABASE_SECRET_KEY` values in unit tests; patch them when the code checks that they are set.

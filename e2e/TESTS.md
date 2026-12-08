@@ -4,7 +4,7 @@ Tracked Playwright specs under `tests/`. How to run them: [README.md](./README.m
 
 Recorder specs live in gitignored `video_test/` folders and are not listed here.
 
-## Shared (`--project=web` or `--project=web2`)
+## Shared (`--project=web`, `--project=web2`, or `--project=nextjs`)
 
 Credentials: [`tests/helpers/auth.ts`](./tests/helpers/auth.ts) (defaults match `supabase/python_seeds/data/_001_data_users.py`).
 
@@ -12,7 +12,7 @@ Credentials: [`tests/helpers/auth.ts`](./tests/helpers/auth.ts) (defaults match 
 | --- | --- |
 | [`tests/smoke.spec.ts`](./tests/smoke.spec.ts) | Homepage loads; unauthenticated users are sent to `/login`. |
 | [`tests/login.spec.ts`](./tests/login.spec.ts) | Seeded email/password reaches the home page; a wrong password stays on login with an error. |
-| [`tests/hello.spec.ts`](./tests/hello.spec.ts) | After sign-in, **Hello** calls `/api/v1/hello` and shows authenticated JSON. Needs the backend on `:8080`. |
+| [`tests/hello.spec.ts`](./tests/hello.spec.ts) | After sign-in, **Hello** calls `/api/v1/hello` and shows authenticated JSON. Classic `web`/`web2` need FastAPI on `:8080`; `nextjs` uses the app’s own Route Handler. |
 
 ## Browser check (`npm run test:browser`)
 

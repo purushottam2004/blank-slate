@@ -1,6 +1,6 @@
 # E2E testing
 
-Playwright drives `web` (port 5173) and `web2` (port 5174). You start Supabase and the backend; Playwright builds or reuses the Vite apps.
+Playwright drives `web` (port 5173), `web2` (port 5174), and `nextjs` (port 3000). You start Supabase (and the FastAPI backend for classic Hello); Playwright builds or reuses the apps.
 
 ## Commands
 
@@ -10,6 +10,7 @@ From `e2e/` (see [README.md](./README.md) for headed/video/UI variants):
 npm test
 npm run test:web
 npm run test:web2
+npm run test:nextjs
 ```
 
 ## What exists today
@@ -20,7 +21,7 @@ Current shared coverage:
 
 - Smoke: homepage loads; guests go to `/login`
 - Login: seeded email/password; wrong password stays on login
-- Hello: authenticated `GET /api/v1/hello`
+- Hello: authenticated `GET /api/v1/hello` (FastAPI for Vite; Route Handlers for Next.js)
 
 ## What to add
 

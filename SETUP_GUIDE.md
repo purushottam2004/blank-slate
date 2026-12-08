@@ -11,7 +11,7 @@ Install these before starting:
 | -------------------------------------------------------------------------------------- | -------------------------- |
 | [uv](https://docs.astral.sh/uv/)                                                       | 0.12.19. Installs Python 3.12 from each package’s `.python-version` |
 | [Docker](https://docs.docker.com/get-docker/)                                          | Daemon must be running     |
-| [Node.js](https://nodejs.org/)                                                         | ≥ 22.13 (for the frontend) |
+| [Node.js](https://nodejs.org/)                                                         | ≥ 22.13 (for frontend / Next.js) |
 | [pnpm](https://pnpm.io/installation)                                                   | ^11.17                     |
 | [Supabase CLI](https://supabase.com/docs/guides/local-development/cli/getting-started) | Latest Version             |
 | JDK 17 and Android SDK platform 37.2 | Only for the Android app. See [android/SETUP_GUIDE.md](./android/SETUP_GUIDE.md) |
@@ -21,19 +21,22 @@ Install these before starting:
 ## Setup order
 
 1. **Database** — [supabase/SETUP_GUIDE.md](./supabase/SETUP_GUIDE.md)
-2. **Backend** — [backend/SETUP_GUIDE.md](./backend/SETUP_GUIDE.md)
-3. **Frontend** — [frontend/SETUP_GUIDE.md](./frontend/SETUP_GUIDE.md)
-4. **E2E** (optional) — [e2e/README.md](./e2e/README.md)
-5. **Android** (optional) — [android/SETUP_GUIDE.md](./android/SETUP_GUIDE.md)
-6. **React Native** (optional) — [react-native/SETUP_GUIDE.md](./react-native/SETUP_GUIDE.md)
+2. **Pick a web path** (do not mix for the same verify flow):
+   - **Classic:** [backend/SETUP_GUIDE.md](./backend/SETUP_GUIDE.md) then [frontend/SETUP_GUIDE.md](./frontend/SETUP_GUIDE.md)
+   - **Next.js (full-stack):** [nextjs/SETUP_GUIDE.md](./nextjs/SETUP_GUIDE.md) — no FastAPI / Vite required
+3. **E2E** (optional) — [e2e/README.md](./e2e/README.md)
+4. **Android** (optional) — [android/SETUP_GUIDE.md](./android/SETUP_GUIDE.md)
+5. **React Native** (optional) — [react-native/SETUP_GUIDE.md](./react-native/SETUP_GUIDE.md)
 
-After Supabase is up, copy values from [`supabase/.env`](./supabase/.env) (created by `setup.py`) into the backend and frontend env files. See each package guide for the exact variable names.
+After Supabase is up, copy values from [`supabase/.env`](./supabase/.env) (created by `setup.py`) into the env files for the path you chose. See each package guide for the exact variable names.
 
 Local Supabase also exposes MCP at [http://127.0.0.1:54321/mcp](http://127.0.0.1:54321/mcp). Cursor reads [`.cursor/mcp.json`](./.cursor/mcp.json); Claude Code reads [`.mcp.json`](./.mcp.json) at the repo root. See [CONTRIBUTING.md — Agent guidance](./CONTRIBUTING.md#agent-guidance).
 
 ## Verify: login → Hello
 
-Once all three services are running:
+### Classic (Vite + FastAPI)
+
+Once Supabase, backend, and frontend are running:
 
 1. Open the web app (typically [http://127.0.0.1:5173](http://127.0.0.1:5173)).
 2. Sign in with a seeded user:
@@ -56,11 +59,18 @@ Once all three services are running:
 
 If Hello fails with a CORS or network error, confirm the backend is on [http://127.0.0.1:8080](http://127.0.0.1:8080), `DEPLOYMENT_ENV=LOCAL` in `backend/.env`, and `VITE_BACKEND_URL=http://127.0.0.1:8080` in `frontend/.env`.
 
-To run the same path in a browser automatically: [e2e/README.md](./e2e/README.md) (`cd e2e && npm test`).
+### Next.js (Route Handlers)
+
+Once Supabase and `nextjs/` are running (`pnpm dev` → [http://127.0.0.1:3000](http://127.0.0.1:3000)):
+
+1. Sign in with the same seeded users.
+2. Click **Hello** — the JSON comes from **this app’s** `GET /api/v1/hello`, not FastAPI.
+
+To run the same paths in a browser automatically: [e2e/README.md](./e2e/README.md) (`cd e2e && npm test`, or `npm run test:nextjs` for the Next path only).
 
 ## GitHub Actions
 
-Testing and linting GitHub Actions are one workflow per area: `backend-ci.yaml` (Ruff, unit, integration), `frontend-ci.yaml` (lint, type-check, build), `supabase-ci.yaml` (Ruff, unit, integration), plus Playwright e2e, Android unit tests and a debug APK, and React Native lint, type-check, and unit tests. Supabase CD (`supabase-cd.yaml.disabled`) stays disabled until you opt in. Details are in [`.github/workflows/`](./.github/workflows/).
+Testing and linting GitHub Actions are one workflow per area: `backend-ci.yaml`, `frontend-ci.yaml`, `nextjs-ci.yaml`, `supabase-ci.yaml`, plus Playwright e2e, Android unit tests and a debug APK, and React Native lint, type-check, and unit tests. Supabase CD (`supabase-cd.yaml.disabled`) stays disabled until you opt in. Details are in [`.github/workflows/`](./.github/workflows/).
 
 What each workflow does, the versions it pins (Python 3.12 via uv, Node ≥ 22.13, pnpm ^11.17), and how to turn it on are in [`.github/workflows/SETUP.md`](./.github/workflows/SETUP.md).
 
@@ -69,6 +79,7 @@ What each workflow does, the versions it pins (Python 3.12 via uv, Node ≥ 22.1
 - [Supabase setup](./supabase/SETUP_GUIDE.md)
 - [Backend setup](./backend/SETUP_GUIDE.md)
 - [Frontend setup](./frontend/SETUP_GUIDE.md)
+- [Next.js setup](./nextjs/SETUP_GUIDE.md)
 - [E2E tests](./e2e/README.md)
 - [Android setup](./android/SETUP_GUIDE.md)
 - [React Native setup](./react-native/SETUP_GUIDE.md)

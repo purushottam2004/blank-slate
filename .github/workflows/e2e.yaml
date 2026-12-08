@@ -8,12 +8,14 @@ on:
     paths:
       - 'e2e/**'
       - 'frontend/**'
+      - 'nextjs/**'
       - 'backend/**'
       - 'supabase/**'
   pull_request:
     paths:
       - 'e2e/**'
       - 'frontend/**'
+      - 'nextjs/**'
       - 'backend/**'
       - 'supabase/**'
   workflow_dispatch:
@@ -38,7 +40,9 @@ jobs:
         with:
           node-version: 22
           cache: "pnpm"
-          cache-dependency-path: frontend/pnpm-lock.yaml
+          cache-dependency-path: |
+            frontend/pnpm-lock.yaml
+            nextjs/pnpm-lock.yaml
 
       - name: Install uv
         uses: astral-sh/setup-uv@v7
@@ -51,6 +55,10 @@ jobs:
 
       - name: Install frontend dependencies
         working-directory: frontend
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Next.js dependencies
+        working-directory: nextjs
         run: pnpm install --frozen-lockfile
 
       - name: Install e2e dependencies
@@ -106,6 +114,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ steps.supabase.outputs.url }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ steps.supabase.outputs.publishable_key }}
           VITE_BACKEND_URL: http://127.0.0.1:8080
+          NEXT_PUBLIC_SUPABASE_URL: ${{ steps.supabase.outputs.url }}
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ steps.supabase.outputs.publishable_key }}
           API_URL: http://127.0.0.1:8080
           SUPABASE_URL: ${{ steps.supabase.outputs.url }}
           SUPABASE_PUBLISHABLE_KEY: ${{ steps.supabase.outputs.publishable_key }}

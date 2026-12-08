@@ -55,6 +55,19 @@ One job. Steps, in order: `pnpm lint`, `pnpm type-check`, then `pnpm build`. The
 | Secrets | None |
 
 
+### `nextjs-ci.yaml` — Next.js CI
+
+One job for the full-stack Next.js path. Steps, in order: `pnpm lint`, `pnpm type-check`, `pnpm test`, then `pnpm build`. The build copies `nextjs/.env.example` to `.env.local` and injects placeholder public env:
+
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
+
+| | |
+| --- | --- |
+| Triggers | Push/PR touching `nextjs/**` on `main` or `stage`; manual dispatch |
+| Secrets | None |
+
+
 ### `supabase-ci.yaml` — Supabase CI
 
 One job. Steps, in order: Ruff, `pytest python_tests/unit`, then integration. Integration starts local Supabase and runs `pytest python_tests/integration` with `SUPABASE_URL` and `SUPABASE_SECRET_KEY`, including a POST to the `hello_world` Edge Function. The runner needs Docker.
@@ -67,11 +80,13 @@ One job. Steps, in order: Ruff, `pytest python_tests/unit`, then integration. In
 
 ### `e2e.yaml` — Playwright E2E
 
-Starts local Supabase, seeds users, starts the backend, then runs Playwright from `e2e/`. Playwright builds + previews `web` (`5173`) and `web2` (`5174`). Uses:
+Starts local Supabase, seeds users, starts the backend, then runs Playwright from `e2e/`. Playwright builds + previews `web` (`5173`) and `web2` (`5174`), and builds + starts `nextjs` (`3000`). Uses:
 
 - `VITE_SUPABASE_URL`
 - `VITE_SUPABASE_PUBLISHABLE_KEY`
 - `VITE_BACKEND_URL`
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_URL`
 - `SUPABASE_PUBLISHABLE_KEY`
 - `SUPABASE_SECRET_KEY`
